@@ -20,7 +20,7 @@ O pacote é público no GitHub ([kellvembarbosa/central-bridge-adonis](https://g
 e é instalado direto do repositório, por tag:
 
 ```bash
-npm install github:kellvembarbosa/central-bridge-adonis#v1.3.0
+npm install github:kellvembarbosa/central-bridge-adonis#v1.4.0
 node ace configure @central/bridge-adonis
 ```
 
@@ -278,11 +278,13 @@ const plans = await central.listPlans() // GET /api/v1/plans
 //    intervalCount, recurring, amountCents, originalAmountCents, currency, badge,
 //    features, sortOrder }]
 
-// 2. Checkout: a Central cria a cobrança (Pix na Woovi, cartão/boleto no Asaas…).
+// 2. Checkout: a Central cria a cobrança (Pix na Woovi, Pix/cartão na Appmax, cartão/boleto no Asaas…).
 const payment = await central.createPayment(
   {
     plan: 'vitalicio',
-    customer: { name, email, document }, // document opcional (alguns gateways exigem)
+    // document opcional (alguns gateways exigem); phone + ip opcionais (desde 1.4.0):
+    // a Appmax só mostra o Pix inline com os dois (ip = request.ip()), senão devolve checkoutUrl.
+    customer: { name, email, document, phone, ip },
     productUserRef: String(user.id),
     method: 'pix', // ou 'card' | 'boleto' | null (padrão do gateway / página hospedada)
     tracking: { utm_source },

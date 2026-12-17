@@ -135,7 +135,17 @@ export interface PaymentNotice {
 export interface CreatePaymentInput {
   /** Plan slug (from listPlans). The price comes from the Central. */
   plan: string
-  customer: { name: string; email: string; document?: string | null }
+  customer: {
+    name: string
+    email: string
+    document?: string | null
+    /**
+     * Buyer phone (with area code) and IP as your server sees it. Optional; a gateway
+     * that needs them (Appmax) charges Pix inline only when both are sent.
+     */
+    phone?: string | null
+    ip?: string | null
+  }
   /** The buyer's id in the product (`user_ref`). */
   productUserRef: string
   /** null/omitted = gateway default (or the buyer picks on the hosted page). */
@@ -324,6 +334,8 @@ export function createPaymentToWire(input: CreatePaymentInput) {
       name: input.customer.name,
       email: input.customer.email,
       ...(input.customer.document ? { document: input.customer.document } : {}),
+      ...(input.customer.phone ? { phone: input.customer.phone } : {}),
+      ...(input.customer.ip ? { ip: input.customer.ip } : {}),
     },
     product_user_ref: input.productUserRef,
     ...(input.method !== undefined ? { method: input.method } : {}),

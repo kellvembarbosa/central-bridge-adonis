@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { CentralClient } from '../src/client.ts'
 import {
+  createPaymentToWire,
   parsePaymentEvent,
   parsePaymentNotice,
   parsePaymentRecord,
@@ -261,6 +262,29 @@ describe('CentralClient checkout (product → Central)', () => {
       customer: { name: 'Ana', email: 'ana@x.com' },
       product_user_ref: '7',
     })
+  })
+
+  it('sends customer phone and ip only when given (Appmax Pix inline)', () => {
+    const base = { plan: 'anual', productUserRef: '42' }
+    assert.deepEqual(
+      createPaymentToWire({
+        ...base,
+        customer: {
+          name: 'Ana',
+          email: 'ana@cliente.test',
+          phone: '51983655100',
+          ip: '203.0.113.9',
+        },
+      }).customer,
+      { name: 'Ana', email: 'ana@cliente.test', phone: '51983655100', ip: '203.0.113.9' }
+    )
+    assert.deepEqual(
+      createPaymentToWire({
+        ...base,
+        customer: { name: 'Ana', email: 'ana@cliente.test', phone: null, ip: '' },
+      }).customer,
+      { name: 'Ana', email: 'ana@cliente.test' }
+    )
   })
 
   it('surfaces Central errors (plan_unavailable)', async () => {
