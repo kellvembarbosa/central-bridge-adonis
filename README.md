@@ -20,7 +20,7 @@ O pacote é público no GitHub ([kellvembarbosa/central-bridge-adonis](https://g
 e é instalado direto do repositório, por tag:
 
 ```bash
-npm install github:kellvembarbosa/central-bridge-adonis#v1.4.0
+npm install github:kellvembarbosa/central-bridge-adonis#v1.5.0
 node ace configure @central/bridge-adonis
 ```
 
@@ -263,6 +263,34 @@ try {
 
 As respostas JSON da faturação são devolvidas como chegaram (formato documentado
 em `/api/docs` da Central).
+
+## Links curtos (§11, desde 1.5.0)
+
+Links no domínio da empresa, com um destino para cada aparelho. Chame sempre do
+servidor, nunca do app ou da página.
+
+```ts
+const link = await central.createShortLink(
+  {
+    target: 'https://seusite.com/app',
+    androidTarget: 'https://play.google.com/store/apps/details?id=com.seu.app', // opcional
+    iosTarget: 'https://apps.apple.com/br/app/seu-app/id123456789', // opcional
+    address: 'convite-da-ana', // opcional: o final do link
+    productUserRef: user.id, // opcional: filtra a lista
+    // domain, description, password, expiresAt
+  },
+  `convite:${user.id}` // X-Idempotency-Key
+)
+// link.link, link.id, link.clicks
+
+const { links, total, lastPage } = await central.listShortLinks({ page: 1, productUserRef: user.id })
+const { periods } = await central.getShortLink(link.id) // periods.week.clicks, .systems, .countries…
+await central.updateShortLink(link.id, { iosTarget: null }) // null tira; ausente fica como está
+await central.deleteShortLink(link.id)
+```
+
+Final já usado → `CentralApiError` com `code: 'address_taken'`. O produto só
+enxerga os próprios links.
 
 ## Checkout pela Central (§10)
 

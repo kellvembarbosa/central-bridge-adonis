@@ -8,9 +8,19 @@ import {
   type PaymentRecord,
   type Plan,
 } from './checkout.ts'
+import {
+  parseShortLink,
+  parseShortLinkDetail,
+  shortLinkToWire,
+  type CreateShortLinkInput,
+  type ShortLink,
+  type ShortLinkDetail,
+  type ShortLinkPage,
+  type UpdateShortLinkInput,
+} from './short_links.ts'
 
 /**
- * Client for the Central API — invoicing (§9) and checkout (§10): product →
+ * Client for the Central API — invoicing (§9), checkout (§10) and short links (§11): product →
  * Central, signed with the same token and scheme as the Bridge plus `X-Central-Product`.
  */
 
@@ -152,8 +162,57 @@ export class CentralClient {
     return parsePaymentRecord(body?.data)
   }
 
+  /**
+   * POST /api/v1/short-links — a short link with a destination for each device
+   * (§11). Same key + same input returns the same link. An ending in use →
+   * `address_taken` (409).
+   */
+  async createShortLink(input: CreateShortLinkInput, idempotencyKey: string): Promise<ShortLink> {
+    const body = await this.#request('POST', '/api/v1/short-links', 'json', {
+      idempotencyKey,
+      body: shortLinkToWire(input),
+    })
+    return parseShortLink(body?.data)
+  }
+
+  /** GET /api/v1/short-links — 25 per page, newest first. `clicks` may be 15 minutes old. */
+  async listShortLinks(
+    options: { page?: number; productUserRef?: string | number } = {}
+  ): Promise<ShortLinkPage> {
+    const query = new URLSearchParams({ page: String(options.page ?? 1) })
+    if (options.productUserRef !== undefined) {
+      query.set('product_user_ref', String(options.productUserRef))
+    }
+    const body = await this.#request('GET', `/api/v1/short-links?${query}`, 'json')
+    const links = (Array.isArray(body?.data) ? body.data : []).map(parseShortLink)
+    return {
+      links,
+      total: body?.meta?.total ?? links.length,
+      currentPage: body?.meta?.currentPage ?? 1,
+      lastPage: body?.meta?.lastPage ?? 1,
+    }
+  }
+
+  /** GET /api/v1/short-links/{id} — with the clicks by period, read now. */
+  async getShortLink(id: string): Promise<ShortLinkDetail> {
+    const path = `/api/v1/short-links/${encodeURIComponent(id)}`
+    return parseShortLinkDetail((await this.#request('GET', path, 'json'))?.data)
+  }
+
+  /** PATCH /api/v1/short-links/{id} — only the fields sent change. */
+  async updateShortLink(id: string, changes: UpdateShortLinkInput): Promise<ShortLink> {
+    const path = `/api/v1/short-links/${encodeURIComponent(id)}`
+    const body = await this.#request('PATCH', path, 'json', { body: shortLinkToWire(changes) })
+    return parseShortLink(body?.data)
+  }
+
+  /** DELETE /api/v1/short-links/{id} — the link stops working at once and its clicks are lost. */
+  async deleteShortLink(id: string): Promise<void> {
+    await this.#request('DELETE', `/api/v1/short-links/${encodeURIComponent(id)}`, 'json')
+  }
+
   async #request(
-    method: 'GET' | 'POST',
+    method: 'GET' | 'POST' | 'PATCH' | 'DELETE',
     path: string,
     kind: ResponseKind,
     options: { body?: unknown; idempotencyKey?: string } = {}

@@ -1,0 +1,65 @@
+{
+  "description": "Links curtos (contract §11): entrada camelCase do cliente -> corpo no fio, e ShortLink no fio -> forma camelCase devolvida ao produto.",
+  "create_input": {
+    "target": "https://seusite.test/app",
+    "androidTarget": "https://play.google.com/store/apps/details?id=com.seu.app",
+    "iosTarget": "itms-apps://apps.apple.com/br/app/seu-app/id123456789",
+    "address": "convite-da-ana",
+    "description": "Convite",
+    "expiresAt": "2027-01-31T23:59:59-03:00",
+    "productUserRef": "42"
+  },
+  "create_wire": {
+    "target": "https://seusite.test/app",
+    "android_target": "https://play.google.com/store/apps/details?id=com.seu.app",
+    "ios_target": "itms-apps://apps.apple.com/br/app/seu-app/id123456789",
+    "address": "convite-da-ana",
+    "description": "Convite",
+    "expires_at": "2027-01-31T23:59:59-03:00",
+    "product_user_ref": "42"
+  },
+  "update_input": { "target": "https://seusite.test/novo", "iosTarget": null, "password": null },
+  "update_wire": { "target": "https://seusite.test/novo", "ios_target": null, "password": null },
+  "link_wire": {
+    "id": "0b7c3c1e-5a52-4b1b-9d3f-6f0d1c2b3a4d",
+    "link": "https://links.test/convite-da-ana",
+    "address": "convite-da-ana",
+    "domain": null,
+    "target": "https://seusite.test/app",
+    "android_target": "https://play.google.com/store/apps/details?id=com.seu.app",
+    "ios_target": null,
+    "description": "Convite",
+    "clicks": 7,
+    "has_password": false,
+    "blocked": false,
+    "expires_at": "2027-02-01T02:59:59.000+00:00",
+    "product_user_ref": "42",
+    "created_at": "2026-12-30T12:00:00.000+00:00"
+  },
+  "link_parsed": {
+    "id": "0b7c3c1e-5a52-4b1b-9d3f-6f0d1c2b3a4d",
+    "link": "https://links.test/convite-da-ana",
+    "address": "convite-da-ana",
+    "domain": null,
+    "target": "https://seusite.test/app",
+    "androidTarget": "https://play.google.com/store/apps/details?id=com.seu.app",
+    "iosTarget": null,
+    "description": "Convite",
+    "clicks": 7,
+    "hasPassword": false,
+    "blocked": false,
+    "expiresAt": "2027-02-01T02:59:59.000+00:00",
+    "productUserRef": "42",
+    "createdAt": "2026-12-30T12:00:00.000+00:00"
+  },
+  "periods": {
+    "day": {
+      "clicks": 2,
+      "series": [{ "at": "2026-12-30T12:00:00.000+00:00", "clicks": 2 }],
+      "browsers": [{ "key": "safari", "clicks": 2 }],
+      "systems": [{ "key": "ios", "clicks": 2 }],
+      "countries": [{ "key": "br", "clicks": 2 }],
+      "referrers": [{ "key": "direct", "clicks": 2 }]
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { ValidationFailedError } from './core/errors.ts'
+import { bool, int, intOrNull, invalid, obj, str, strOrNull, type Obj } from './wire.ts'
 
 /**
  * Central-owned checkout (contract §10): the Central sells the product's
@@ -158,47 +158,6 @@ export interface CreatePaymentInput {
 // Wire parsing (defensive: the event body comes over the network)
 // --------------------------------------------------------------------------
 
-type Obj = Record<string, unknown>
-
-function invalid(field: string): never {
-  throw new ValidationFailedError(`Dados inválidos: o campo "${field}" é inválido.`)
-}
-
-function obj(value: unknown, field: string): Obj {
-  if (value === null || typeof value !== 'object' || Array.isArray(value)) invalid(field)
-  return value as Obj
-}
-
-function str(o: Obj, key: string, path: string): string {
-  const value = o[key]
-  if (typeof value !== 'string' || value === '') invalid(path + key)
-  return value
-}
-
-function strOrNull(o: Obj, key: string, path: string): string | null {
-  const value = o[key]
-  if (value === undefined || value === null) return null
-  if (typeof value !== 'string') invalid(path + key)
-  return value
-}
-
-function int(o: Obj, key: string, path: string): number {
-  const value = o[key]
-  if (typeof value !== 'number' || !Number.isInteger(value)) invalid(path + key)
-  return value
-}
-
-function intOrNull(o: Obj, key: string, path: string): number | null {
-  const value = o[key]
-  if (value === undefined || value === null) return null
-  return int(o, key, path)
-}
-
-function bool(o: Obj, key: string, path: string): boolean {
-  const value = o[key]
-  if (typeof value !== 'boolean') invalid(path + key)
-  return value
-}
 
 function stringMap(value: unknown, path: string): Record<string, string> {
   if (value === undefined || value === null) return {}
