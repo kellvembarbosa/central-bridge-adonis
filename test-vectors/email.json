@@ -1,0 +1,43 @@
+{
+  "description": "E-mails (contract §12): entrada camelCase do cliente -> corpo no fio, e Email no fio -> forma camelCase. O `content` de `send_input` é o texto do arquivo; o cliente recebe os bytes dele.",
+  "send_input": {
+    "to": "ana@example.test",
+    "subject": "Seu relatório está pronto",
+    "html": "<p>Olá, Ana!</p>",
+    "text": "Olá, Ana!",
+    "replyTo": "ola@seusite.test",
+    "attachments": [
+      {
+        "filename": "relatório.pdf",
+        "content": "%PDF-1.4 teste"
+      }
+    ]
+  },
+  "send_wire": {
+    "to": "ana@example.test",
+    "subject": "Seu relatório está pronto",
+    "html": "<p>Olá, Ana!</p>",
+    "text": "Olá, Ana!",
+    "reply_to": "ola@seusite.test",
+    "attachments": [
+      {
+        "filename": "relatório.pdf",
+        "content": "JVBERi0xLjQgdGVzdGU="
+      }
+    ]
+  },
+  "email_wire": {
+    "id": "5f0b8d8e-7a51-4c3e-9a55-0c6d1f2e3b4a",
+    "to": "ana@example.test",
+    "subject": "Seu relatório está pronto",
+    "status": "sent",
+    "sent_at": "2026-12-30T12:00:00.000+00:00"
+  },
+  "email_parsed": {
+    "id": "5f0b8d8e-7a51-4c3e-9a55-0c6d1f2e3b4a",
+    "to": "ana@example.test",
+    "subject": "Seu relatório está pronto",
+    "status": "sent",
+    "sentAt": "2026-12-30T12:00:00.000+00:00"
+  }
+}

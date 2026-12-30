@@ -20,7 +20,7 @@ O pacote é público no GitHub ([kellvembarbosa/central-bridge-adonis](https://g
 e é instalado direto do repositório, por tag:
 
 ```bash
-npm install github:kellvembarbosa/central-bridge-adonis#v1.5.0
+npm install github:kellvembarbosa/central-bridge-adonis#v1.6.0
 node ace configure @central/bridge-adonis
 ```
 
@@ -291,6 +291,28 @@ await central.deleteShortLink(link.id)
 
 Final já usado → `CentralApiError` com `code: 'address_taken'`. O produto só
 enxerga os próprios links.
+
+## E-mails (§12, desde 1.6.0)
+
+A Central envia o e-mail com o nome do produto. Chame do servidor, numa fila
+quando houver.
+
+```ts
+await central.sendEmail(
+  {
+    to: user.email,
+    subject: 'Seu relatório está pronto',
+    html,
+    text,
+    replyTo: 'ola@seusite.com', // opcional
+    attachments: [{ filename: 'relatorio.pdf', content: pdf }], // opcional: Uint8Array ou Buffer; 3 PDFs, 10 MB
+  },
+  `relatorio:${order.id}` // X-Idempotency-Key
+)
+```
+
+Não saiu → `CentralApiError` com `code: 'email_failed'`: tente de novo com a
+mesma chave.
 
 ## Checkout pela Central (§10)
 
