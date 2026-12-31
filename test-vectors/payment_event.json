@@ -12,7 +12,8 @@
     "currency": "BRL",
     "badge": "Liberação imediata",
     "features": ["Simulado ilimitado"],
-    "sort_order": 1
+    "sort_order": 1,
+    "group": { "slug": "simulado", "name": "Simulado" }
   },
   "plan_parsed": {
     "slug": "30-dias",
@@ -26,7 +27,8 @@
     "currency": "BRL",
     "badge": "Liberação imediata",
     "features": ["Simulado ilimitado"],
-    "sortOrder": 1
+    "sortOrder": 1,
+    "group": { "slug": "simulado", "name": "Simulado" }
   },
   "payment_wire": {
     "id": "7f6d3c1e-4b2a-4c8e-9f10-2a3b4c5d6e7f",

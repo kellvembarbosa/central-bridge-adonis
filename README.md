@@ -20,7 +20,7 @@ O pacote é público no GitHub ([kellvembarbosa/central-bridge-adonis](https://g
 e é instalado direto do repositório, por tag:
 
 ```bash
-npm install github:kellvembarbosa/central-bridge-adonis#v1.6.0
+npm install github:kellvembarbosa/central-bridge-adonis#v1.7.0
 node ace configure @central/bridge-adonis
 ```
 
@@ -326,7 +326,7 @@ assinadas da Central. Mesmo `CentralClient` da seção anterior:
 const plans = await central.listPlans() // GET /api/v1/plans
 // [{ slug, name, description, interval: 'day'|'week'|'month'|'year'|'lifetime',
 //    intervalCount, recurring, amountCents, originalAmountCents, currency, badge,
-//    features, sortOrder }]
+//    features, sortOrder, group: { slug, name } | null }]
 
 // 2. Checkout: a Central cria a cobrança (Pix na Woovi, Pix/cartão na Appmax, cartão/boleto no Asaas…).
 const payment = await central.createPayment(

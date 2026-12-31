@@ -8,6 +8,11 @@ import { bool, int, intOrNull, invalid, obj, str, strOrNull, type Obj } from './
 
 export type PlanInterval = 'day' | 'week' | 'month' | 'year' | 'lifetime'
 
+export interface PlanGroup {
+  slug: string
+  name: string
+}
+
 export interface Plan {
   slug: string
   name: string
@@ -24,6 +29,8 @@ export interface Plan {
   badge: string | null
   features: string[]
   sortOrder: number
+  /** Plans of one group deliver the same thing at another price, currency or period. Null without a group. */
+  group: PlanGroup | null
 }
 
 export type PaymentStatus = 'pending' | 'paid' | 'expired' | 'refunded' | 'failed'
@@ -178,6 +185,12 @@ function interval(o: Obj, path: string): PlanInterval {
   return value as PlanInterval
 }
 
+function planGroup(wire: unknown): PlanGroup | null {
+  if (wire === undefined || wire === null) return null
+  const o = obj(wire, 'plan.group')
+  return { slug: str(o, 'slug', 'plan.group.'), name: str(o, 'name', 'plan.group.') }
+}
+
 export function parsePlan(wire: unknown): Plan {
   const o = obj(wire, 'plan')
   return {
@@ -195,6 +208,7 @@ export function parsePlan(wire: unknown): Plan {
       ? o.features.map((f, i) => (typeof f === 'string' ? f : invalid(`plan.features.${i}`)))
       : [],
     sortOrder: intOrNull(o, 'sort_order', 'plan.') ?? 0,
+    group: planGroup(o.group),
   }
 }
 
